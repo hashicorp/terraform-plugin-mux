@@ -1,6 +1,7 @@
 .DEFAULT_GOAL := website
 
 # Generate copywrite headers
+.PHONY: generate
 generate:
 	cd tools; go generate ./...
 
@@ -18,3 +19,15 @@ website/local:
 .PHONY: website/build-local
 website/build-local:
 	$(MAKE) -C website website/build-local
+
+.PHONY: lint
+lint:
+	golangci-lint run
+
+.PHONY: fmt
+fmt:
+	gofmt -s -w -e .
+
+.PHONY: test
+test:
+	go test -v -cover -timeout=120s -parallel=4 ./...
